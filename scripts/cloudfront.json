@@ -1,0 +1,39 @@
+{
+  "CallerReference": "ecommerce-cdn-1",
+  "Comment": "Ecommerce CDN Distribution",
+  "Enabled": true,
+
+  "Origins": {
+    "Quantity": 1,
+    "Items": [
+      {
+        "Id": "alb-origin",
+        "DomainName": "ecommerce-alb-524223466.us-west-2.elb.amazonaws.com",
+        "CustomOriginConfig": {
+          "HTTPPort": 80,
+          "HTTPSPort": 443,
+          "OriginProtocolPolicy": "http-only"
+        }
+      }
+    ]
+  },
+
+  "DefaultCacheBehavior": {
+    "TargetOriginId": "alb-origin",
+    "ViewerProtocolPolicy": "allow-all",
+
+    "TrustedSigners": {
+      "Enabled": false,
+      "Quantity": 0
+    },
+
+    "ForwardedValues": {
+      "QueryString": false,
+      "Cookies": {
+        "Forward": "none"
+      }
+    },
+
+    "MinTTL": 0
+  }
+}
